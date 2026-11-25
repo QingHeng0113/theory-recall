@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=5">
+<meta name="theme-color" content="#9e1b22">
+<meta name="description" content="发展对象考试 · 填空题与简答题">
+<meta name="robots" content="noindex,nofollow">
+<title>发展对象考试 · 填空与简答</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="exam.css">
+</head>
+<body class="exam-body">
+<div class="exam-app">
+  <header class="exam-top">
+    <a class="exam-back" href="index.html">← 返回</a>
+    <div class="exam-brand">
+      <b>发展对象考试</b>
+      <small>填空 · 简答 · 逐字判分</small>
+    </div>
+    <button class="exam-reset" id="resetBtn" type="button">重置</button>
+  </header>
+
+  <div class="exam-tabs" role="tablist">
+    <button class="exam-tab active" data-view="cloze" type="button">填空题 <em id="clozeCount"></em></button>
+    <button class="exam-tab" data-view="short" type="button">简答题 <em id="shortCount"></em></button>
+    <button class="exam-tab" data-view="wrong" type="button">错题本 <em id="wrongCount"></em></button>
+  </div>
+
+  <main id="examView" class="exam-view"></main>
+
+  <div class="exam-foot">
+    填空题按“一字不差”判分；简答题按得分点自查。官方原文题已核对党章、回信、五中全会公报、二十大报告；课堂考点按培训笔记整理。
+  </div>
+</div>
+<script src="exam_data.js"></script>
+<script src="exam.js"></script>
+</body>
+</html>

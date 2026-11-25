@@ -1,4 +1,4 @@
-const CACHE = 'theory-recall-v13';
+const CACHE = 'theory-recall-v14';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,10 @@ const ASSETS = [
   './deck.js',
   './sprint.js',
   './fsrs.umd.js',
+  './exam.html',
+  './exam.css',
+  './exam.js',
+  './exam_data.js',
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',

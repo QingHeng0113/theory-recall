@@ -757,6 +757,13 @@ html[data-theme="dark"] .rate-dock{box-shadow:0 -10px 28px rgba(0,0,0,.3)}
 .defense-banner-main b{font-size:14px}
 .defense-banner-main span{font-size:10.5px;color:var(--muted);line-height:1.4}
 .defense-banner-cta{font-size:11px;color:var(--amber);font-weight:650;white-space:nowrap}
+.exam-banner{display:flex;align-items:center;gap:11px;width:100%;text-align:left;margin-top:12px;padding:13px 14px;border-radius:16px;border:1px solid color-mix(in srgb,var(--blue) 28%,var(--line));background:linear-gradient(150deg,var(--blue-soft),var(--card));box-shadow:var(--shadow-sm)}
+.exam-banner-icon{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,var(--blue),#1d3f5c);color:#eef6ff}
+.exam-banner-icon svg{width:20px;height:20px}
+.exam-banner-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.exam-banner-main b{font-size:14px}
+.exam-banner-main span{font-size:10.5px;color:var(--muted);line-height:1.4}
+.exam-banner-cta{font-size:11px;color:var(--blue);font-weight:650;white-space:nowrap}
 .defense-chain-label{flex:1;font-size:10.5px;color:var(--amber);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
 .boost-btn{display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:2px 7px;border-radius:7px;border:1px dashed color-mix(in srgb,var(--gold) 40%,var(--line));background:var(--gold-soft);color:var(--amber);font-size:9.5px;font-weight:600;white-space:nowrap;margin-left:auto}
 .boost-btn.on{background:var(--red-soft);color:var(--red);border-style:solid;border-color:color-mix(in srgb,var(--red) 35%,var(--line))}

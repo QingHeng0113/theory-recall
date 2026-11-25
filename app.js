@@ -1538,6 +1538,11 @@ ${chatContext()}`;
     <div class="home-head">
       <div><h1>${greeting()}，今天也背一点</h1><p>${fmtDateCN()} · 共 ${TOTAL} 条 · FSRS 间隔复习</p></div>
     </div>
+    <button class="exam-banner" onclick="location.href='exam.html'">
+      <span class="exam-banner-icon">${ico('pen')}</span>
+      <span class="exam-banner-main"><b>发展对象考试</b><span>填空 51 · 简答 20 · 逐字判分</span></span>
+      <span class="exam-banner-cta">进入</span>
+    </button>
     <section class="hero">
       <div class="hero-top"><span>今日默写</span><span>${done} / ${target || done || 0}</span></div>
       <div class="hero-main">
@@ -1559,11 +1564,6 @@ ${chatContext()}`;
       <span class="sprint-banner-icon">${ico('zap')}</span>
       <span class="sprint-banner-main"><b>考前冲刺</b><span>上次原题 ${SPRINT.meta.original || 0} + 预测 ${SPRINT.meta.predicted || 0} · 10 分钟速览</span></span>
       <span class="sprint-banner-cta">进入</span>
-    </button>
-    <button class="defense-banner" data-action="open-defense">
-      <span class="defense-banner-icon">${ico('trophy')}</span>
-      <span class="defense-banner-main"><b>答辩模式</b><span>线性穿插 · 每题一次 · 错题回看</span></span>
-      <span class="defense-banner-cta">进入</span>
     </button>
     <div class="section-title"><h2>今日安排</h2><span>${remain ? '按计划来' : '已完成'}</span></div>
     <div class="card plan-card">
@@ -1619,11 +1619,6 @@ ${chatContext()}`;
       <button class="mode-card sprint-entry" data-action="open-sprint">
         <span class="mode-ico red">${ico('zap')}</span>
         <span class="mode-main"><h3>考前冲刺</h3><p>上次原题 ${SPRINT.meta.original || 0} + 本次预测 ${SPRINT.meta.predicted || 0}</p><span class="rec">10 分钟速览 · 不涉及个人经历</span></span>
-        <span class="chev">${ico('chevron')}</span>
-      </button>
-      <button class="mode-card defense-entry" data-action="open-defense">
-        <span class="mode-ico gold">${ico('trophy')}</span>
-        <span class="mode-main"><h3>答辩模式</h3><p>答辩题池 ${DEF_ITEMS.length} 条 · 线性穿插 · 每题一次</p><span class="rec">短答案高频 · 可手动加频</span></span>
         <span class="chev">${ico('chevron')}</span>
       </button>
       <button class="mode-card" data-action="start-session">
@@ -1815,7 +1810,6 @@ ${chatContext()}`;
     if (currentTab === 'home') view.innerHTML = homeHTML();
     else if (currentTab === 'practice') view.innerHTML = practiceHTML();
     else if (currentTab === 'chat') renderChatPage();
-    else if (currentTab === 'defense') renderDefensePage();
     else if (currentTab === 'sprint') renderSprintPage();
     else if (currentTab === 'library') {
       view.innerHTML = libraryHTML();
@@ -1966,7 +1960,6 @@ ${chatContext()}`;
       <p><b>这是什么</b><br>把两份最新版文档合并去重后的 ${TOTAL} 个问答做成默写卡：先凭记忆写，再自动对照原文，标出漏写和写错的地方，给出记忆建议，并按 FSRS 安排下次复习。</p>
       <p><b>批改方式</b><br>本地批改不联网：按“字符覆盖率 + 要点命中 + 数字检查”打分，红色标出与原文文字不一致的地方。红色不一定代表意思错，只代表和原文表述不同。</p>
       <p><b>考前冲刺</b><br>上次述责答辩 16 道原题 + 44 道理论预测，10 分钟速览；不涉及个人经历。预测按上次“短定义 + 数字清单”的出题逻辑生成。</p>
-      <p><b>答辩模式</b><br>从精简版答辩题池中按线性顺序穿插抽题，每题只出现一次；短答案排在前面，并可单独快刷。答错时先显示本地关联记忆点，配置 Key 后 AI 会逐条对比关联条目，并判断是否放入本轮结束后的回看队列。</p>
       <p><b>AI 教练</b><br>可选。问答页会把学习概览、最近默写、薄弱要点和题库索引发给已配置的模型；批改页的“AI 深度点评”共用同一接口。SiliconFlow 支持浏览器直连；OpenCode Go 的 dsv4.1-flash 需要服务端代理，浏览器直连会被 CORS 拦截。Key 只存本机。</p>
       <p><b>算法</b><br>FSRS 4.5（Free Spaced Repetition Scheduler），根据“忘记 / 模糊 / 记得 / 太简单”四级评级计算稳定度和难度；本地内置的是 <a href="https://github.com/open-spaced-repetition/ts-fsrs" target="_blank" rel="noopener">ts-fsrs</a> 4.7.1 的浏览器版本。</p>
       <p><b>交互参考</b><br><span class="tag">Anki</span><span class="tag">词光 Word Atlas</span><span class="tag">qwerty-learner</span> 的每日任务、间隔复习和移动端卡片思路。</p>
@@ -2790,12 +2783,6 @@ ${peerText || '无'}
       case 'practice-learned':
         closeSheet();
         startLearned();
-        break;
-      case 'open-defense':
-        closeSheet();
-        currentTab = 'defense';
-        defenseFilter = 'all';
-        render();
         break;
       case 'open-sprint':
         closeSheet();
