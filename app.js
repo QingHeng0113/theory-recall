@@ -1540,7 +1540,7 @@ ${chatContext()}`;
     </div>
     <button class="exam-banner" onclick="location.href='exam.html'">
       <span class="exam-banner-icon">${ico('pen')}</span>
-      <span class="exam-banner-main"><b>发展对象考试</b><span>填空 54 · 简答 21 · 逐字判分</span></span>
+      <span class="exam-banner-main"><b>发展对象考试</b><span>填空 54 · 简答 21 · 乱序刷题</span></span>
       <span class="exam-banner-cta">进入</span>
     </button>
     <section class="hero">

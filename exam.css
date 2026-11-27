@@ -82,3 +82,36 @@
   .exam-brand b{font-size:17px}
   .qtext{font-size:14.5px}
 }
+
+/* ---------------- 乱序刷题 ---------------- */
+.rm-head{padding:2px 2px 0}
+.rm-head h1{font-family:var(--serif);font-size:24px;letter-spacing:.03em}
+.rm-head p{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:5px}
+.rm-session-bar{display:flex;justify-content:space-between;align-items:center;margin:0 0 6px}
+.rm-session-label{font-size:11px;color:var(--muted)}
+.rm-exit{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:3px 8px;background:var(--card)}
+.rm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 2px}
+.rm-stats>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;box-shadow:var(--shadow-sm)}
+.rm-stats b{display:block;font-size:20px;line-height:1.2;color:var(--red)}
+.rm-stats span{font-size:10px;color:var(--muted)}
+.rm-group{margin-top:14px}
+.rm-group h4{font-size:12px;color:var(--muted);font-weight:650;margin:0 0 7px}
+.rm-toggle{display:flex;align-items:center;gap:8px;font-size:12.5px;line-height:1.5;margin:15px 0 12px;color:var(--text)}
+.rm-toggle input{width:16px;height:16px;accent-color:var(--red);flex:none}
+.rm-foot{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:10px;text-align:center}
+.rm-summary h2{font-family:var(--serif);font-size:22px;margin:2px 0 4px}
+.rm-list{display:flex;flex-direction:column;gap:6px}
+.rm-list-item{font-size:12px;line-height:1.6;color:var(--text);background:var(--card-2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+
+.rate-panel{margin-top:13px;border-top:1px dashed var(--line);padding-top:11px}
+.rate-title{font-size:11.5px;color:var(--muted);margin-bottom:7px}
+.rate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.rate-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:11px;line-height:1.25}
+.rate-btn b{font-size:12px;font-weight:650}
+.rate-btn span{font-size:9.5px;color:var(--muted)}
+.rate-btn.r1{color:var(--red);border-color:color-mix(in srgb,var(--red) 25%,var(--line))}
+.rate-btn.r2{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 25%,var(--line))}
+.rate-btn.r3{color:var(--green);border-color:color-mix(in srgb,var(--green) 25%,var(--line))}
+.rate-btn.r4{color:var(--blue);border-color:color-mix(in srgb,var(--blue) 25%,var(--line))}
+.rate-btn.suggest{background:var(--red-soft);box-shadow:0 0 0 2px color-mix(in srgb,var(--red) 18%,transparent)}
+.rate-hint{font-size:9.5px;color:var(--muted);text-align:center;margin-top:6px}
