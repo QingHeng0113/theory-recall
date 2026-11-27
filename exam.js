@@ -21,6 +21,7 @@
     if (raw) fsrsState = Object.assign(fsrsState, JSON.parse(raw));
   } catch (e) {}
   fsrsState.settings = Object.assign({ scope: '全部', size: 20, preferWeak: true }, fsrsState.settings || {});
+  fsrsState.supSelected = Array.isArray(fsrsState.supSelected) ? fsrsState.supSelected : [];
   const saveFsrs = () => {
     try { localStorage.setItem(FK, JSON.stringify(fsrsState)); } catch (e) {}
   };
@@ -60,6 +61,8 @@
       const t = todayStats();
       rc.textContent = t.total ? String(t.total) : '';
     }
+    const sc = $('#supCount');
+    if (sc) sc.textContent = String(supItems().length);
   }
 
   function setView(v) {
@@ -75,6 +78,7 @@
     if (view === 'cloze') renderCloze();
     else if (view === 'short') renderShort();
     else if (view === 'random') renderRandom();
+    else if (view === 'sup') renderSup();
     else renderWrong();
   }
 
@@ -373,6 +377,7 @@
     if (scope === '只简答') return all.filter(x => x.type === 'short');
     if (scope === '错题') return all.filter(x => state.wrong[x.id]);
     if (scope === '未掌握') return all.filter(x => isNewCard(x.id) || weakScore(x.id) > 0);
+    if (scope === '补充') return all.filter(x => x.item.sup);
     return all;
   }
   function buildQueue() {
@@ -410,7 +415,7 @@
         <div><b>${unmasteredCount()}</b><span>未掌握</span></div>
       </div>
       <div class="rm-group"><h4>范围</h4><div class="filter-row">
-        ${['全部', '只填空', '只简答', '错题', '未掌握'].map(x => `<button type="button" class="filter-chip ${s.scope === x ? 'active' : ''}" data-rm-scope="${x}">${x}</button>`).join('')}
+        ${['全部', '只填空', '只简答', '错题', '未掌握', '补充'].map(x => `<button type="button" class="filter-chip ${s.scope === x ? 'active' : ''}" data-rm-scope="${x}">${x}</button>`).join('')}
       </div></div>
       <div class="rm-group"><h4>本轮题量</h4><div class="filter-row">
         ${[20, 40, '全部'].map(x => `<button type="button" class="filter-chip ${String(s.size) === String(x) ? 'active' : ''}" data-rm-size="${x}">${x === '全部' ? `全部 ${total} 题` : x + ' 题'}</button>`).join('')}
@@ -664,6 +669,74 @@
       rateRandom(Number(e.key));
     }
   });
+
+  /* ---------------- 补充考点模块 ---------------- */
+  function supItems() {
+    return allItems().filter(x => x.item.sup);
+  }
+  function supGroups() {
+    const order = ['党员与纪律', '党的宗旨', '指导思想', '党的纲领', '战略布局', '战略目标', '党的建设', '政治建设', '时政', '入党实务'];
+    const map = {};
+    supItems().forEach(x => {
+      const g = x.item.supGroup || '其他';
+      (map[g] = map[g] || []).push(x);
+    });
+    return order.filter(g => map[g]).map(g => ({ name: g, items: map[g] }));
+  }
+  function supLabel(x) {
+    if (x.type === 'short') return x.item.q;
+    return (x.item.prefix || '') + (x.item.hint || x.item.full.slice(0, 36));
+  }
+  function renderSup() {
+    const all = supItems();
+    const groups = supGroups();
+    const selected = new Set(fsrsState.supSelected || []);
+    viewEl.innerHTML = `
+      <div class="rm-head"><h1>补充考点</h1><p>上次考试笔记补充的党员权利、指导思想、宗旨、纲领、时政与实务题。勾选后可直接加入乱序。</p></div>
+      <div class="sup-bar">
+        <span>共 ${all.length} 题 · 已选 <b id="supSelN">${selected.size}</b> 题</span>
+        <span><button type="button" id="supAll">全选</button><button type="button" id="supNone">清空</button></span>
+      </div>
+      ${groups.map(g => `<div class="sup-group"><h4>${esc(g.name)} <em>${g.items.length}</em></h4>
+        ${g.items.map(x => `<label class="sup-item"><input type="checkbox" data-sup="${x.id}" ${selected.has(x.id) ? 'checked' : ''}><span class="sup-type ${x.type === 'short' ? 'short' : ''}">${x.type === 'short' ? '简' : '填'}</span><span class="sup-text">${esc(supLabel(x))}</span></label>`).join('')}
+      </div>`).join('')}
+      <div class="qactions">
+        <button type="button" class="btn-main" id="supStart">加入乱序刷题（已选 <span id="supStartN">${selected.size}</span> 题）</button>
+        <button type="button" class="btn-line" id="supStartAll">全部补充题乱序</button>
+      </div>
+      <div class="rm-foot">勾选题目后点“加入乱序刷题”，会按乱序 + FSRS 开始；“全部补充题乱序”直接用本模块全部 ${all.length} 题。</div>`;
+
+    const sync = () => {
+      const n = (fsrsState.supSelected || []).length;
+      const n1 = $('#supSelN'), n2 = $('#supStartN');
+      if (n1) n1.textContent = String(n);
+      if (n2) n2.textContent = String(n);
+    };
+    viewEl.querySelectorAll('[data-sup]').forEach(cb => cb.addEventListener('change', () => {
+      const ids = new Set(fsrsState.supSelected || []);
+      if (cb.checked) ids.add(cb.dataset.sup); else ids.delete(cb.dataset.sup);
+      fsrsState.supSelected = [...ids];
+      saveFsrs(); sync();
+    }));
+    $('#supAll').addEventListener('click', () => {
+      fsrsState.supSelected = all.map(x => x.id); saveFsrs(); renderSup();
+    });
+    $('#supNone').addEventListener('click', () => {
+      fsrsState.supSelected = []; saveFsrs(); renderSup();
+    });
+    $('#supStart').addEventListener('click', () => {
+      const ids = new Set(fsrsState.supSelected || []);
+      const items = all.filter(x => ids.has(x.id));
+      if (!items.length) { alert('先勾选题目，或点“全部补充题乱序”。'); return; }
+      startSupRandom(items);
+    });
+    $('#supStartAll').addEventListener('click', () => startSupRandom(all));
+  }
+  function startSupRandom(items) {
+    view = 'random';
+    tabs.forEach(t => t.classList.toggle('active', t.dataset.view === 'random'));
+    startRandom(items);
+  }
 
   /* ---------------- 初始化 ---------------- */
   tabs.forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
