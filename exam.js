@@ -76,7 +76,9 @@
 
     html += `<section class="qcard">
       <div class="qmeta"><span class="qcat">${esc(item.cat)}</span><span class="qnum">${item.id.toUpperCase()} · ${need} 个空</span></div>
+      ${item.prefix ? `<div class="qprefix">${esc(item.prefix)}</div>` : ''}
       <div class="qtext" id="qtext"></div>
+      ${item.hint ? `<div class="qhint">提示：${esc(item.hint)}</div>` : ''}
       <div class="qactions">
         <button type="button" class="btn-main" id="submitBtn">提交判分</button>
         <button type="button" class="btn-line" id="revealBtn">看答案</button>

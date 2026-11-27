@@ -1,4 +1,4 @@
-const CACHE = 'theory-recall-v14';
+const CACHE = 'theory-recall-v15';
 const ASSETS = [
   './',
   './index.html',
